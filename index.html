@@ -1,0 +1,1328 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Muniz Auto Center - Calculadora de Orçamentos</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>
+      :root {
+        --primary-red: #e30613;
+        --dark-bg: #070707;
+        --dark-card: #141414;
+        --dark-soft: #1f1f1f;
+        --text-main: #ffffff;
+        --text-muted: #bbbbbb;
+        --accent-yellow: #ffc928;
+        --border-soft: #2a2a2a;
+        --shadow-soft: 0 18px 45px rgba(0, 0, 0, 0.7);
+        --radius-lg: 14px;
+        --radius-pill: 999px;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+          sans-serif;
+      }
+
+      body {
+        min-height: 100vh;
+        background: radial-gradient(circle at top left, #2a2a2a 0, #000 40%, #000 100%);
+        color: var(--text-main);
+        display: flex;
+        justify-content: center;
+        padding: 64px 16px 40px;
+      }
+
+      .shell {
+        width: 100%;
+        max-width: 1200px;
+      }
+
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 24px;
+        gap: 16px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .logo-placeholder {
+        width: 72px;
+        height: 72px;
+        border-radius: 50%;
+        overflow: hidden;
+        background: #000;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.85);
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .logo-placeholder img {
+        width: 115%;
+        height: 115%;
+        object-fit: cover;
+        object-position: center;
+        display: block;
+      }
+
+      .brand-text {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .brand-text h1 {
+        font-size: 26px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .brand-text span {
+        font-size: 13px;
+        text-transform: uppercase;
+        color: var(--text-muted);
+        letter-spacing: 0.18em;
+      }
+
+      .tagline {
+        padding: 10px 20px;
+        border-radius: var(--radius-pill);
+        background: linear-gradient(90deg, var(--primary-red), #ff4b2b);
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 0.16em;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.6);
+        white-space: nowrap;
+      }
+
+      .tagline-pill {
+        padding: 3px 10px;
+        border-radius: var(--radius-pill);
+        background: #111;
+        font-size: 11px;
+        color: var(--accent-yellow);
+      }
+
+      main {
+        display: grid;
+        grid-template-columns: minmax(0, 2fr) minmax(0, 1.5fr);
+        gap: 22px;
+      }
+
+      .card {
+        background: radial-gradient(circle at top left, #262626 0, #121212 40%, #050505 100%);
+        border-radius: var(--radius-lg);
+        border: 1px solid var(--border-soft);
+        padding: 20px 22px 22px;
+        box-shadow: var(--shadow-soft);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .card::before {
+        content: "";
+        position: absolute;
+        inset: -40%;
+        background:
+          radial-gradient(circle at top left, rgba(255, 255, 255, 0.06), transparent 60%),
+          radial-gradient(circle at bottom right, rgba(227, 6, 19, 0.2), transparent 65%);
+        opacity: 0.7;
+        pointer-events: none;
+      }
+
+      .card-inner {
+        position: relative;
+        z-index: 1;
+      }
+
+      .card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        margin-bottom: 16px;
+        gap: 8px;
+      }
+
+      .card-header h2 {
+        font-size: 18px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .card-header span {
+        font-size: 12px;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.15em;
+      }
+
+      .section {
+        margin-bottom: 16px;
+        padding: 14px 14px 12px;
+        border-radius: 12px;
+        background: rgba(0, 0, 0, 0.38);
+        border: 1px solid rgba(255, 255, 255, 0.04);
+      }
+
+      .section-title {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 12px;
+      }
+
+      .section-title h3 {
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+      }
+
+      .section-title span {
+        font-size: 11px;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.15em;
+      }
+
+      .field-row {
+        display: grid;
+        grid-template-columns:
+          minmax(0, 2.2fr)
+          minmax(0, 0.9fr)
+          minmax(0, 1.05fr)
+          minmax(0, 1.25fr);
+        gap: 10px;
+        margin-bottom: 8px;
+      }
+
+      label {
+        display: block;
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        margin-bottom: 4px;
+        color: var(--text-muted);
+        white-space: nowrap;
+      }
+
+      input[type="text"],
+      input[type="number"],
+      select {
+        width: 100%;
+        padding: 8px 10px;
+        border-radius: 9px;
+        border: 1px solid #333;
+        background: rgba(5, 5, 5, 0.9);
+        color: var(--text-main);
+        font-size: 13px;
+        outline: none;
+        transition: border 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+      }
+
+      input::placeholder {
+        color: #555;
+      }
+
+      input:focus,
+      select:focus {
+        border-color: var(--primary-red);
+        box-shadow: 0 0 0 1px rgba(227, 6, 19, 0.55);
+        background: #141414;
+      }
+
+      select {
+        appearance: none;
+        background-image: linear-gradient(45deg, transparent 50%, #777 50%),
+          linear-gradient(135deg, #777 50%, transparent 50%);
+        background-position: calc(100% - 14px) 12px, calc(100% - 9px) 12px;
+        background-size: 6px 6px, 6px 6px;
+        background-repeat: no-repeat;
+      }
+
+      .service-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .service-field {
+        padding: 8px 9px 9px;
+        border-radius: 10px;
+        background: rgba(12, 12, 12, 0.95);
+        border: 1px solid #2b2b2b;
+      }
+
+      .service-inline {
+        display: grid;
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+        gap: 8px;
+        margin-top: 6px;
+      }
+
+      .service-qty {
+        display: grid;
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+        gap: 8px;
+        margin-top: 6px;
+      }
+
+      .service-note {
+        margin-top: 4px;
+        font-size: 10px;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.09em;
+      }
+
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 3px 9px;
+        border-radius: var(--radius-pill);
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.16em;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        color: var(--accent-yellow);
+      }
+
+      .badge-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--accent-yellow);
+      }
+
+      .extras-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 10px;
+      }
+
+      .extras-list {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .extra-row {
+        display: grid;
+        grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr);
+        gap: 8px;
+      }
+
+      .btn {
+        border: none;
+        cursor: pointer;
+        border-radius: var(--radius-pill);
+        padding: 8px 16px;
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.16em;
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+        white-space: nowrap;
+      }
+
+      .btn-outline {
+        background: transparent;
+        color: var(--accent-yellow);
+        border: 1px solid rgba(255, 201, 40, 0.6);
+      }
+
+      .btn-outline:hover {
+        background: rgba(255, 201, 40, 0.08);
+        transform: translateY(-1px);
+        box-shadow: 0 6px 14px rgba(0, 0, 0, 0.6);
+      }
+
+      .btn-primary {
+        background: linear-gradient(90deg, var(--primary-red), #ff4b2b);
+        color: #fff;
+        box-shadow: 0 12px 32px rgba(227, 6, 19, 0.55);
+        width: 100%;
+        justify-content: center;
+        margin-top: 6px;
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 16px 40px rgba(227, 6, 19, 0.8);
+      }
+
+      .btn-primary:active {
+        transform: translateY(0);
+        box-shadow: 0 8px 22px rgba(0, 0, 0, 0.8);
+      }
+
+      .summary-main {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .summary-banner {
+        border-radius: 13px;
+        padding: 12px 13px;
+        background: linear-gradient(120deg, #111 0, #1d1d1d 45%, #000 100%);
+        border: 1px solid rgba(255, 255, 255, 0.04);
+      }
+
+      .summary-banner-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 6px;
+      }
+
+      .summary-label {
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.16em;
+        color: var(--text-muted);
+      }
+
+      .summary-promo-pill {
+        padding: 4px 10px;
+        border-radius: var(--radius-pill);
+        background: rgba(227, 6, 19, 0.11);
+        color: var(--accent-yellow);
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.16em;
+      }
+
+      .summary-values {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        gap: 10px;
+      }
+
+      .summary-original {
+        font-size: 13px;
+        color: var(--text-muted);
+        text-decoration: line-through;
+      }
+
+      .summary-promo {
+        font-size: 22px;
+        font-weight: 700;
+        color: var(--accent-yellow);
+      }
+
+      .summary-promo span {
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 0.18em;
+        margin-left: 6px;
+        color: var(--text-muted);
+      }
+
+      .summary-detail {
+        font-size: 11px;
+        color: var(--text-muted);
+        margin-top: 4px;
+      }
+
+      .summary-detail strong {
+        color: #fff;
+      }
+
+      .parcelamento {
+        background: rgba(0, 0, 0, 0.7);
+        border-radius: 12px;
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        padding: 10px 10px 9px;
+      }
+
+      .parcel-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 6px;
+      }
+
+      .parcel-header h3 {
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+      }
+
+      .parcel-header span {
+        font-size: 11px;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+      }
+
+      .parcel-list {
+        max-height: 200px;
+        overflow-y: auto;
+        padding-right: 4px;
+      }
+
+      .parcel-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 6px 7px;
+        border-radius: 9px;
+        cursor: pointer;
+        font-size: 12px;
+        transition: background 0.15s ease, transform 0.12s ease;
+      }
+
+      .parcel-item:hover {
+        background: rgba(227, 6, 19, 0.14);
+        transform: translateY(-1px);
+      }
+
+      .parcel-item input {
+        margin-right: 8px;
+      }
+
+      .parcel-main {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .parcel-label {
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+        font-size: 11px;
+      }
+
+      .parcel-value {
+        font-weight: 600;
+        color: var(--accent-yellow);
+      }
+
+      .summary-text {
+        font-size: 12px;
+        color: var(--text-muted);
+        line-height: 1.5;
+      }
+
+      .summary-text strong {
+        color: #fff;
+      }
+
+      .actions-row {
+        margin-top: 10px;
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .btn-secondary {
+        background: #101010;
+        color: var(--text-main);
+        border: 1px solid #333;
+        justify-content: center;
+        flex: 1;
+      }
+
+      .btn-secondary:hover {
+        background: #181818;
+        transform: translateY(-1px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.8);
+      }
+
+      footer {
+        margin-top: 16px;
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.16em;
+        color: var(--text-muted);
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      @media (max-width: 900px) {
+        main {
+          grid-template-columns: minmax(0, 1fr);
+        }
+
+        header {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+
+        .tagline {
+          align-self: stretch;
+          justify-content: center;
+        }
+      }
+
+      @media (max-width: 640px) {
+        body {
+          padding: 16px 10px;
+        }
+
+        .field-row {
+          grid-template-columns: minmax(0, 1fr);
+        }
+
+        label {
+          white-space: normal;
+        }
+
+        .service-grid {
+          grid-template-columns: minmax(0, 1fr);
+        }
+
+        .extra-row {
+          grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+          grid-auto-rows: auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <header>
+        <div class="brand">
+          <div class="logo-placeholder">
+            <img
+              src="Logo-Muniz-Auto-Center-Arredondada-1.png"
+              alt="Logo Muniz Auto Center"
+            />
+          </div>
+          <div class="brand-text">
+            <h1>Muniz Auto Center</h1>
+            <span>calculadora de orçamentos</span>
+          </div>
+        </div>
+        <div class="tagline">
+          OS PNEUS MAIS <strong>BARATOS</strong> DO BRASIL
+          <span class="tagline-pill">até 10x sem juros</span>
+        </div>
+      </header>
+
+      <main>
+        <section class="card">
+          <div class="card-inner">
+            <div class="card-header">
+              <h2>Dados do orçamento</h2>
+              <span>preencha as informações do cliente</span>
+            </div>
+
+            <form id="orcamento-form">
+              <div class="section">
+                <div class="section-title">
+                  <h3>Pneus em promoção</h3>
+                  <span>preço cheio x promocional</span>
+                </div>
+                <div class="field-row">
+                  <div>
+                    <label for="pneuDescricao">Pneu / Medida</label>
+                    <input
+                      type="text"
+                      id="pneuDescricao"
+                      placeholder="Ex: 205/55 R16 - Pneu Aro 16"
+                    />
+                  </div>
+                  <div>
+                    <label for="pneuQuantidade">Qtde. pneus</label>
+                    <input
+                      type="number"
+                      id="pneuQuantidade"
+                      min="1"
+                      step="1"
+                      value="4"
+                    />
+                  </div>
+                  <div>
+                    <label for="pneuValorNormal">Valor de venda</label>
+                    <input
+                      type="number"
+                      id="pneuValorNormal"
+                      min="0"
+                      step="0.01"
+                      placeholder="R$ 0,00"
+                    />
+                  </div>
+                  <div>
+                    <label for="pneuValorPromocional">Valor promocional</label>
+                    <input
+                      type="number"
+                      id="pneuValorPromocional"
+                      min="0"
+                      step="0.01"
+                      placeholder="R$ 0,00"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <div class="section">
+                <div class="section-title">
+                  <h3>Serviços do pacote</h3>
+                  <span>monte o combo ideal</span>
+                </div>
+
+                <div class="service-grid">
+                  <!-- MONTAGEM -->
+                  <div class="service-field">
+                    <label for="montagemTipo">Montagem</label>
+                    <select id="montagemTipo">
+                      <option value="gratuito">Gratuito</option>
+                      <option value="pago">Valor por roda</option>
+                    </select>
+                    <div class="service-inline">
+                      <div>
+                        <label for="montagemValor">Valor por roda</label>
+                        <input
+                          type="number"
+                          id="montagemValor"
+                          min="0"
+                          step="0.01"
+                          placeholder="R$"
+                        />
+                      </div>
+                      <div>
+                        <label for="montagemQtd">Qtde. rodas</label>
+                        <input
+                          type="number"
+                          id="montagemQtd"
+                          min="0"
+                          step="1"
+                          placeholder="4"
+                        />
+                      </div>
+                    </div>
+                    <p class="service-note">apenas usado se &quot;valor por roda&quot;</p>
+                  </div>
+
+                  <!-- ALINHAMENTO -->
+                  <div class="service-field">
+                    <label for="alinhamentoTipo">Alinhamento</label>
+                    <select id="alinhamentoTipo">
+                      <option value="gratuito">Gratuito</option>
+                      <option value="pago">Valor único</option>
+                    </select>
+                    <div class="service-inline">
+                      <div>
+                        <label for="alinhamentoValor">Valor</label>
+                        <input
+                          type="number"
+                          id="alinhamentoValor"
+                          min="0"
+                          step="0.01"
+                          placeholder="R$"
+                        />
+                      </div>
+                    </div>
+                    <p class="service-note">use apenas se marcado como pago</p>
+                  </div>
+
+                  <!-- BALANCEAMENTO -->
+                  <div class="service-field">
+                    <label for="balanceamentoTipo">Balanceamento</label>
+                    <select id="balanceamentoTipo">
+                      <option value="gratuito">Gratuito</option>
+                      <option value="pago">Valor por roda</option>
+                    </select>
+                    <div class="service-qty">
+                      <div>
+                        <label for="balanceamentoValor">Valor por roda</label>
+                        <input
+                          type="number"
+                          id="balanceamentoValor"
+                          min="0"
+                          step="0.01"
+                          placeholder="R$"
+                        />
+                      </div>
+                      <div>
+                        <label for="balanceamentoQtd">Qtde. rodas</label>
+                        <input
+                          type="number"
+                          id="balanceamentoQtd"
+                          min="0"
+                          step="1"
+                          placeholder="4"
+                        />
+                      </div>
+                    </div>
+                    <p class="service-note">apenas usado se &quot;valor por roda&quot;</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="section">
+                <div class="extras-header">
+                  <div class="section-title">
+                    <h3>Serviços adicionais</h3>
+                  </div>
+                  <button
+                    type="button"
+                    class="btn btn-outline"
+                    id="addExtraBtn"
+                  >
+                    <span>+</span> adicionar produto
+                  </button>
+                </div>
+                <p class="service-note">
+                  exemplos: amortecedores, troca de óleo, troca de óleo e filtro, etc.
+                </p>
+                <div class="extras-list" id="extrasList">
+                  <!-- itens adicionais serão inseridos aqui -->
+                </div>
+              </div>
+
+              <button type="button" class="btn btn-primary" id="gerarBtn">
+                gerar orçamento detalhado
+              </button>
+            </form>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-inner">
+            <div class="card-header">
+              <h2>Resumo para o cliente</h2>
+              <span>mostre o benefício da promoção</span>
+            </div>
+
+            <div class="summary-main">
+              <div class="summary-banner">
+                <div class="summary-banner-top">
+                  <span class="summary-label">total do orçamento</span>
+                  <span class="summary-promo-pill">oferta especial muniz auto center</span>
+                </div>
+                <div class="summary-values">
+                  <div>
+                    <div class="summary-original" id="resumoValorNormal">
+                      R$ 0,00
+                    </div>
+                    <div class="summary-detail" id="resumoEconomia">
+                      Economia de R$ 0,00 no pacote completo.
+                    </div>
+                  </div>
+                  <div class="summary-promo" id="resumoValorPromocional">
+                    R$ 0,00 <span>à vista ou em até 10x s/ juros</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="parcelamento">
+                <div class="parcel-header">
+                  <h3>Opções de parcelamento</h3>
+                  <span>até 10x sem juros</span>
+                </div>
+                <div class="parcel-list" id="parcelasList">
+                  <!-- opções de parcelas aqui -->
+                </div>
+              </div>
+
+              <div>
+                <div class="badge">
+                  <span class="badge-dot"></span>
+                  resumo do pacote
+                </div>
+                <p class="summary-text" id="resumoTexto">
+                  Preencha os dados ao lado e clique em <strong>gerar orçamento</strong> para
+                  visualizar aqui um resumo pronto para apresentar ao cliente, com os valores
+                  de venda, promoção, serviços inclusos e as condições de parcelamento em
+                  até 10x sem juros.
+                </p>
+              </div>
+
+              <div class="actions-row">
+                <button type="button" class="btn btn-secondary" id="finalizarBtn">
+                  finalizar orçamento
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <span>Desenvolvido por Alan Rigon - Todos direitos reservados.</span>
+        <span>Ferramenta de apoio à venda – valores meramente ilustrativos.</span>
+      </footer>
+    </div>
+
+    <script>
+      // Utilidades
+      function parseValor(input) {
+        const v = parseFloat(input.value.replace(",", "."));
+        return isNaN(v) ? 0 : v;
+      }
+
+      function formatCurrency(v) {
+        return v.toLocaleString("pt-BR", {
+          style: "currency",
+          currency: "BRL",
+          minimumFractionDigits: 2,
+        });
+      }
+
+      function extrairMedidaPneu(texto) {
+        if (!texto) return "Medida não informada";
+        const match = texto.match(/(\d{3}\/\d{2})\s*(r\d{2})/i);
+        if (match) {
+          return `${match[1]} ${match[2].toLowerCase()}`;
+        }
+        return texto.trim();
+      }
+
+      // Extras dinâmicos
+      const extrasList = document.getElementById("extrasList");
+      const addExtraBtn = document.getElementById("addExtraBtn");
+
+      function criarExtraRow() {
+        const wrapper = document.createElement("div");
+        wrapper.className = "extra-row";
+
+        wrapper.innerHTML = `
+          <div>
+            <label>Produto / Serviço</label>
+            <input type="text" class="extra-descricao" placeholder="Ex: Troca de óleo e filtro" />
+          </div>
+          <div>
+            <label>Valor unitário</label>
+            <input type="number" class="extra-valor" min="0" step="0.01" placeholder="R$" />
+          </div>
+          <div>
+            <label>Quantidade</label>
+            <input type="number" class="extra-qtd" min="1" step="1" value="1" />
+          </div>
+        `;
+
+        extrasList.appendChild(wrapper);
+      }
+
+      addExtraBtn.addEventListener("click", () => {
+        criarExtraRow();
+      });
+
+      // cria um primeiro campo extra por padrão
+      criarExtraRow();
+
+      // Geração do orçamento
+      const gerarBtn = document.getElementById("gerarBtn");
+
+      const resumoValorNormal = document.getElementById("resumoValorNormal");
+      const resumoValorPromocional = document.getElementById("resumoValorPromocional");
+      const resumoEconomia = document.getElementById("resumoEconomia");
+      const resumoTexto = document.getElementById("resumoTexto");
+      const parcelasList = document.getElementById("parcelasList");
+
+      const finalizarBtn = document.getElementById("finalizarBtn");
+
+      let ultimoResultado = null;
+
+      function calcularServicos() {
+        let totalNormal = 0;
+        let totalPromo = 0;
+        const tabelaItens = [];
+
+        // Pneu
+        const pneuDescricaoValor = document
+          .getElementById("pneuDescricao")
+          .value.trim();
+        const pneuMedida = extrairMedidaPneu(pneuDescricaoValor);
+        const pneuValorNormal = parseValor(
+          document.getElementById("pneuValorNormal")
+        );
+        const pneuValorPromocional = parseValor(
+          document.getElementById("pneuValorPromocional")
+        );
+        const pneuQuantidade =
+          parseInt(document.getElementById("pneuQuantidade").value, 10) || 0;
+
+        const subtotalNormalPneus = pneuValorNormal * pneuQuantidade;
+        const subtotalPromoPneus = pneuValorPromocional * pneuQuantidade;
+
+        totalNormal += subtotalNormalPneus;
+        totalPromo += subtotalPromoPneus;
+
+        tabelaItens.push({
+          descricao: pneuMedida || "Medida não informada",
+          quantidade:
+            pneuQuantidade > 0 ? `${pneuQuantidade}` : pneuQuantidade === 0 ? "0" : "-",
+          valorTabelaTexto:
+            pneuValorNormal > 0
+              ? `${formatCurrency(pneuValorNormal)} (un)`
+              : "-",
+          valorPromoTexto:
+            pneuValorPromocional > 0
+              ? `${formatCurrency(pneuValorPromocional)} (un)`
+              : "-",
+          subtotalTexto: formatCurrency(subtotalPromoPneus),
+        });
+
+        // Montagem
+        const montagemTipo = document.getElementById("montagemTipo").value;
+        { // Montagem
+          const v = parseValor(document.getElementById("montagemValor"));
+          const q =
+            parseInt(document.getElementById("montagemQtd").value, 10) || 0;
+
+          if (montagemTipo === "pago" && v > 0 && q > 0) {
+            const subtotal = v * q;
+            totalNormal += subtotal;
+            totalPromo += subtotal;
+            tabelaItens.push({
+              descricao: "Montagem",
+              quantidade: `${q} roda(s)`,
+              valorTabelaTexto: formatCurrency(subtotal),
+              valorPromoTexto: formatCurrency(subtotal),
+              subtotalTexto: formatCurrency(subtotal),
+            });
+          } else {
+            tabelaItens.push({
+              descricao: "Montagem",
+              quantidade: q > 0 ? `${q} roda(s)` : "-",
+              valorTabelaTexto: "Cortesia",
+              valorPromoTexto: "Cortesia",
+              subtotalTexto: "Cortesia",
+            });
+          }
+        }
+
+        // Alinhamento
+        const alinhamentoTipo = document.getElementById("alinhamentoTipo").value;
+        { // Alinhamento
+          const v = parseValor(document.getElementById("alinhamentoValor"));
+          if (alinhamentoTipo === "pago" && v > 0) {
+            totalNormal += v;
+            totalPromo += v;
+            tabelaItens.push({
+              descricao: "Alinhamento",
+              quantidade: "-",
+              valorTabelaTexto: formatCurrency(v),
+              valorPromoTexto: formatCurrency(v),
+              subtotalTexto: formatCurrency(v),
+            });
+          } else {
+            tabelaItens.push({
+              descricao: "Alinhamento",
+              quantidade: "-",
+              valorTabelaTexto: "Cortesia",
+              valorPromoTexto: "Cortesia",
+              subtotalTexto: "Cortesia",
+            });
+          }
+        }
+
+        // Balanceamento
+        const balanceamentoTipo =
+          document.getElementById("balanceamentoTipo").value;
+        { // Balanceamento
+          const v = parseValor(document.getElementById("balanceamentoValor"));
+          const q =
+            parseInt(document.getElementById("balanceamentoQtd").value, 10) ||
+            0;
+
+          if (balanceamentoTipo === "pago" && v > 0 && q > 0) {
+            const subtotal = v * q;
+            totalNormal += subtotal;
+            totalPromo += subtotal;
+            tabelaItens.push({
+              descricao: "Balanceamento",
+              quantidade: `${q} roda(s)`,
+              valorTabelaTexto: formatCurrency(subtotal),
+              valorPromoTexto: formatCurrency(subtotal),
+              subtotalTexto: formatCurrency(subtotal),
+            });
+          } else {
+            tabelaItens.push({
+              descricao: "Balanceamento",
+              quantidade: q > 0 ? `${q} roda(s)` : "-",
+              valorTabelaTexto: "Cortesia",
+              valorPromoTexto: "Cortesia",
+              subtotalTexto: "Cortesia",
+            });
+          }
+        }
+
+        // Extras
+        const extras = extrasList.querySelectorAll(".extra-row");
+        extras.forEach((row) => {
+          const descricao = row
+            .querySelector(".extra-descricao")
+            .value.trim();
+          const valor = parseFloat(
+            row.querySelector(".extra-valor").value.replace(",", ".")
+          );
+          const qtd = parseInt(
+            row.querySelector(".extra-qtd").value || "0",
+            10
+          );
+          if (descricao && !isNaN(valor) && qtd > 0) {
+            const subtotal = valor * qtd;
+            totalNormal += subtotal;
+            totalPromo += subtotal;
+            tabelaItens.push({
+              descricao,
+              quantidade: `${qtd} un`,
+              valorTabelaTexto: formatCurrency(subtotal),
+              valorPromoTexto: formatCurrency(subtotal),
+              subtotalTexto: formatCurrency(subtotal),
+            });
+          }
+        });
+
+        return { totalNormal, totalPromo, tabelaItens };
+      }
+
+      function atualizarParcelas(totalPromo) {
+        parcelasList.innerHTML = "";
+        if (totalPromo <= 0) {
+          parcelasList.innerHTML =
+            '<p class="summary-text">Informe os valores para simular as parcelas.</p>';
+          return;
+        }
+
+        for (let i = 1; i <= 10; i++) {
+          const valorParcela = totalPromo / i;
+          const item = document.createElement("label");
+          item.className = "parcel-item";
+
+          item.innerHTML = `
+            <div class="parcel-main">
+              <input type="radio" name="parcelas" value="${i}" ${
+            i === 1 ? "checked" : ""
+          } />
+              <span class="parcel-label">${i}x sem juros</span>
+            </div>
+            <div class="parcel-value">${formatCurrency(valorParcela)}</div>
+          `;
+
+          parcelasList.appendChild(item);
+        }
+      }
+
+      function montarResumoTexto(resultados) {
+        const pneuDescricao = document.getElementById("pneuDescricao").value.trim();
+        const pneuNormal = parseValor(document.getElementById("pneuValorNormal"));
+        const pneuPromo = parseValor(
+          document.getElementById("pneuValorPromocional")
+        );
+        const pneuQuantidade =
+          parseInt(document.getElementById("pneuQuantidade").value, 10) || 0;
+
+        const extrasResumo = [];
+
+        // Serviços padrão
+        const montagemTipo = document.getElementById("montagemTipo").value;
+        const alinhamentoTipo = document.getElementById("alinhamentoTipo").value;
+        const balanceamentoTipo =
+          document.getElementById("balanceamentoTipo").value;
+
+        if (montagemTipo === "gratuito") {
+          extrasResumo.push("Montagem gratuita em todas as rodas");
+        } else {
+          extrasResumo.push("Montagem de pneus incluída");
+        }
+
+        if (alinhamentoTipo === "gratuito") {
+          extrasResumo.push("Alinhamento gratuito");
+        } else {
+          extrasResumo.push("Alinhamento completo do veículo");
+        }
+
+        if (balanceamentoTipo === "gratuito") {
+          extrasResumo.push("Balanceamento gratuito");
+        } else {
+          extrasResumo.push("Balanceamento das rodas incluído");
+        }
+
+        // Extras
+        const extras = extrasList.querySelectorAll(".extra-row");
+        extras.forEach((row) => {
+          const desc = row
+            .querySelector(".extra-descricao")
+            .value.trim();
+          const qtd = parseInt(
+            row.querySelector(".extra-qtd").value || "0",
+            10
+          );
+          if (desc && qtd > 0) {
+            extrasResumo.push(`${desc} (x${qtd})`);
+          }
+        });
+
+        const lista = extrasResumo.length
+          ? extrasResumo.join(" • ")
+          : "serviços básicos inclusos (montagem, alinhamento e balanceamento conforme negociado).";
+
+        const diff = Math.max(resultados.totalNormal - resultados.totalPromo, 0);
+
+        let texto = "";
+
+        if (pneuDescricao) {
+          texto += `Orçamento para <strong>${pneuDescricao}</strong>. `;
+        } else {
+          texto += "Orçamento de pneus e serviços. ";
+        }
+
+        if (pneuNormal > 0 && pneuPromo > 0 && pneuQuantidade > 0) {
+          texto += `Valor de tabela por pneu: <strong>${formatCurrency(
+            pneuNormal
+          )}</strong> e valor promocional por pneu: <strong>${formatCurrency(
+            pneuPromo
+          )}</strong>, considerando <strong>${pneuQuantidade} pneu(s)</strong>. `;
+        }
+
+        texto += `O pacote inclui: <strong>${lista}</strong>. `;
+
+        texto += `Total de tabela: <strong>${formatCurrency(
+          resultados.totalNormal
+        )}</strong> com condição especial saindo por apenas <strong>${formatCurrency(
+          resultados.totalPromo
+        )}</strong>, gerando uma economia aproximada de <strong>${formatCurrency(
+          diff
+        )}</strong>. `;
+
+        texto +=
+          "Pagamento em até <strong>10x sem juros</strong> no cartão, conforme simulação de parcelas acima.";
+
+        resumoTexto.innerHTML = texto;
+      }
+
+      gerarBtn.addEventListener("click", () => {
+        const resultados = calcularServicos();
+        ultimoResultado = resultados;
+        const diff = Math.max(resultados.totalNormal - resultados.totalPromo, 0);
+
+        resumoValorNormal.textContent = formatCurrency(resultados.totalNormal);
+        resumoValorPromocional.innerHTML = `${formatCurrency(
+          resultados.totalPromo
+        )} <span>à vista ou em até 10x s/ juros</span>`;
+        resumoEconomia.textContent = `Economia de ${formatCurrency(
+          diff
+        )} no pacote completo.`;
+
+        atualizarParcelas(resultados.totalPromo);
+        montarResumoTexto(resultados);
+      });
+
+      finalizarBtn.addEventListener("click", () => {
+        if (!ultimoResultado || ultimoResultado.totalPromo <= 0) {
+          alert("Antes de finalizar, preencha os dados e clique em 'gerar orçamento detalhado'.");
+          return;
+        }
+
+        const parcelaSelecionada = document.querySelector(
+          'input[name="parcelas"]:checked'
+        );
+
+        if (!parcelaSelecionada) {
+          alert("Selecione uma opção de parcelamento para continuar.");
+          return;
+        }
+
+        const numeroParcelas = parseInt(parcelaSelecionada.value, 10) || 1;
+        const valorParcela = ultimoResultado.totalPromo / numeroParcelas;
+
+        const pneuDescricao = document
+          .getElementById("pneuDescricao")
+          .value.trim();
+        const pneuQuantidade =
+          parseInt(document.getElementById("pneuQuantidade").value, 10) || 0;
+        const pneuNormal = parseValor(
+          document.getElementById("pneuValorNormal")
+        );
+        const pneuPromo = parseValor(
+          document.getElementById("pneuValorPromocional")
+        );
+
+        const montagemTipoEnvio =
+          document.getElementById("montagemTipo").value || "gratuito";
+        const montagemValorEnvio = parseValor(
+          document.getElementById("montagemValor")
+        );
+        const alinhamentoTipoEnvio =
+          document.getElementById("alinhamentoTipo").value || "gratuito";
+        const alinhamentoValorEnvio = parseValor(
+          document.getElementById("alinhamentoValor")
+        );
+        const balanceamentoTipoEnvio =
+          document.getElementById("balanceamentoTipo").value || "gratuito";
+        const balanceamentoValorEnvio = parseValor(
+          document.getElementById("balanceamentoValor")
+        );
+
+        const payload = {
+          pneuDescricao,
+          pneuQuantidade,
+          pneuNormal,
+          pneuPromo,
+          montagemTipo: montagemTipoEnvio,
+          montagemValor: montagemValorEnvio,
+          alinhamentoTipo: alinhamentoTipoEnvio,
+          alinhamentoValor: alinhamentoValorEnvio,
+          balanceamentoTipo: balanceamentoTipoEnvio,
+          balanceamentoValor: balanceamentoValorEnvio,
+          totalNormal: ultimoResultado.totalNormal,
+          totalPromo: ultimoResultado.totalPromo,
+          numeroParcelas,
+          valorParcela,
+          resumoHtml: resumoTexto.innerHTML,
+          tabelaItens: ultimoResultado.tabelaItens || [],
+          criadoEm: new Date().toISOString(),
+        };
+
+        try {
+          localStorage.setItem(
+            "muniz_orcamento_atual",
+            JSON.stringify(payload)
+          );
+        } catch (e) {
+          console.error("Erro ao salvar orçamento:", e);
+        }
+
+        window.location.href = "resumo-orcamento.html";
+      });
+
+      // Proteção simples do código fonte (dificulta, mas não impede cópia)
+      (function protegerInteracaoBasica() {
+        // Bloqueia menu de contexto (clique direito)
+        document.addEventListener("contextmenu", function (e) {
+          e.preventDefault();
+        });
+
+        // Bloqueia alguns atalhos comuns de inspeção / view-source
+        document.addEventListener("keydown", function (e) {
+          const key = e.key.toLowerCase();
+          if (
+            e.key === "F12" ||
+            (e.ctrlKey && e.shiftKey && (key === "i" || key === "j" || key === "c")) ||
+            (e.ctrlKey && (key === "u" || key === "s"))
+          ) {
+            e.preventDefault();
+            e.stopPropagation();
+          }
+        });
+      })();
+    </script>
+  </body>
+  </html>
+
+

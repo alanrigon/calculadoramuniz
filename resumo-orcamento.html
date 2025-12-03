@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Resumo do Orçamento - Muniz Auto Center</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>
+      :root {
+        --primary-red: #e30613;
+        --dark-bg: #050505;
+        --card-bg: #101010;
+        --text-main: #ffffff;
+        --text-muted: #b5b5b5;
+        --accent-yellow: #ffc928;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+          sans-serif;
+      }
+
+      body {
+        min-height: 100vh;
+        background: radial-gradient(circle at top left, #2a2a2a 0, #000 45%, #000 100%);
+        color: var(--text-main);
+        padding: 40px 16px;
+        display: flex;
+        justify-content: center;
+      }
+
+      .shell {
+        width: 100%;
+        max-width: 900px;
+      }
+
+      .top-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 26px;
+        gap: 16px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .logo {
+        width: 64px;
+        height: 64px;
+        border-radius: 50%;
+        overflow: hidden;
+        background: #000;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.85);
+        flex-shrink: 0;
+      }
+
+      .logo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .brand-text h1 {
+        font-size: 22px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      .brand-text span {
+        display: block;
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.18em;
+        color: var(--text-muted);
+      }
+
+      .tag {
+        padding: 8px 16px;
+        border-radius: 999px;
+        background: linear-gradient(90deg, var(--primary-red), #ff4b2b);
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.16em;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        white-space: nowrap;
+      }
+
+      .tag span {
+        background: #000;
+        border-radius: 999px;
+        padding: 2px 8px;
+        color: var(--accent-yellow);
+        font-size: 10px;
+      }
+
+      .card {
+        background: radial-gradient(circle at top left, #262626 0, #141414 40%, #050505 100%);
+        border-radius: 18px;
+        border: 1px solid #262626;
+        padding: 22px 22px 18px;
+        box-shadow: 0 18px 48px rgba(0, 0, 0, 0.75);
+      }
+
+      .card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        margin-bottom: 16px;
+        gap: 8px;
+      }
+
+      .card-header h2 {
+        font-size: 16px;
+        text-transform: uppercase;
+        letter-spacing: 0.16em;
+      }
+
+      .card-header span {
+        font-size: 11px;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.16em;
+      }
+
+      .highlight {
+        display: flex;
+        justify-content: space-between;
+        gap: 14px;
+        align-items: flex-end;
+        margin-bottom: 16px;
+        padding-bottom: 14px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      }
+
+      .highlight-left {
+        max-width: 60%;
+      }
+
+      .subtitle {
+        font-size: 11px;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.16em;
+        margin-bottom: 4px;
+      }
+
+      .product-title {
+        font-size: 18px;
+        font-weight: 600;
+      }
+
+      .product-sub {
+        font-size: 12px;
+        color: var(--text-muted);
+        margin-top: 2px;
+      }
+
+      .price-box {
+        text-align: right;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 3px;
+      }
+
+      .price-label {
+        font-size: 11px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--text-muted);
+      }
+
+      .price-original {
+        font-size: 13px;
+        color: var(--text-muted);
+        text-decoration: line-through;
+      }
+
+      .price-promo {
+        font-size: 24px;
+        font-weight: 700;
+        color: var(--accent-yellow);
+      }
+
+      .economia {
+        font-size: 12px;
+        color: var(--accent-yellow);
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+        gap: 18px;
+        margin-bottom: 16px;
+      }
+
+      .box {
+        background: rgba(0, 0, 0, 0.55);
+        border-radius: 12px;
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        padding: 12px 13px;
+      }
+
+      .box-title {
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.16em;
+        color: var(--text-muted);
+        margin-bottom: 8px;
+      }
+
+      .data-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 12px;
+      }
+
+      .data-table thead {
+        background: rgba(255, 255, 255, 0.02);
+      }
+
+      .data-table th,
+      .data-table td {
+        padding: 6px 6px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        text-align: left;
+      }
+
+      .data-table th {
+        font-weight: 500;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        font-size: 11px;
+      }
+
+      .data-table td.valor {
+        text-align: right;
+        white-space: nowrap;
+      }
+
+      .parcel-info {
+        font-size: 13px;
+      }
+
+      .parcel-info strong {
+        color: var(--accent-yellow);
+      }
+
+      .resume-text {
+        font-size: 13px;
+        color: var(--text-muted);
+        margin-top: 6px;
+      }
+
+      .benefits-box {
+        margin-top: 8px;
+      }
+
+      .benefits-list {
+        list-style: none;
+        font-size: 13px;
+        color: var(--text-main);
+      }
+
+      .benefits-list li {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 6px;
+      }
+
+      .benefits-list span {
+        color: var(--accent-yellow);
+      }
+
+      .actions {
+        margin-top: 14px;
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+
+      .btn {
+        border: none;
+        cursor: pointer;
+        border-radius: 999px;
+        padding: 9px 18px;
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.16em;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        transition: transform 0.15s ease, box-shadow 0.15s ease,
+          background 0.15s ease;
+        text-decoration: none;
+      }
+
+      .btn-primary {
+        background: #ffffff;
+        color: #000;
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 10px 26px rgba(0, 0, 0, 0.8);
+      }
+
+      .btn-secondary {
+        background: transparent;
+        color: var(--text-main);
+        border: 1px solid rgba(255, 255, 255, 0.24);
+      }
+
+      .btn-secondary:hover {
+        background: rgba(255, 255, 255, 0.05);
+        transform: translateY(-1px);
+      }
+
+      .footnote {
+        margin-top: 12px;
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.16em;
+        color: var(--text-muted);
+        text-align: right;
+      }
+
+      .modelo-box {
+        margin-top: 10px;
+        background: rgba(0, 0, 0, 0.6);
+        border-radius: 12px;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        padding: 10px 12px 12px;
+      }
+
+      .modelo-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 6px;
+      }
+
+      .modelo-title {
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.16em;
+        color: var(--text-muted);
+      }
+
+      .modelo-texto {
+        width: 100%;
+        min-height: 72px;
+        background: #050505;
+        border-radius: 8px;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        padding: 8px 9px;
+        resize: vertical;
+        color: var(--text-main);
+        font-size: 12px;
+        line-height: 1.4;
+        white-space: pre-wrap;
+      }
+
+      .modelo-texto:focus {
+        outline: none;
+        border-color: var(--primary-red);
+        box-shadow: 0 0 0 1px rgba(227, 6, 19, 0.5);
+      }
+
+      .no-print {
+        /* usado apenas para controle em @media print */
+      }
+
+      @media print {
+        @page {
+          margin: 12mm 8mm;
+        }
+
+        body {
+          background: #f5f5f7;
+          padding: 0;
+        }
+
+        .shell {
+          max-width: none;
+        }
+
+        .card {
+          background: #ffffff;
+          border-radius: 0;
+          border: none;
+          box-shadow: none;
+          padding: 6mm 8mm 8mm;
+        }
+
+        .top-bar {
+          margin-bottom: 6mm;
+          padding-bottom: 3mm;
+          border-bottom: 3px solid #e30613;
+        }
+
+        .tag {
+          background: transparent;
+          color: #222;
+          padding: 0;
+        }
+
+        .tag span {
+          background: #e30613;
+          color: #fff;
+        }
+
+        .card-header {
+          margin-bottom: 4mm;
+        }
+
+        .highlight {
+          margin-bottom: 5mm;
+          padding-bottom: 4mm;
+          border-bottom: 1px solid #c7c7c7;
+        }
+
+        .box {
+          background: linear-gradient(to bottom, #ffffff 0, #fbfbfb 60%, #f7f7f7 100%);
+          border-radius: 10px;
+          border: 1px solid #d0d0d0;
+          box-shadow: 0 2mm 4mm rgba(0, 0, 0, 0.08);
+        }
+
+        .benefits-box {
+          border: none;
+          box-shadow: none;
+          background: transparent;
+          padding-left: 0;
+          padding-right: 0;
+        }
+
+        .box-title {
+          color: #555;
+        }
+
+        .data-table thead {
+          background: #151515;
+        }
+
+        .data-table th {
+          color: #f7f7f7;
+        }
+
+        .data-table td {
+          color: #222;
+        }
+
+        .data-table tr:nth-child(even) td {
+          background: #f0f0f2;
+        }
+
+        .product-title {
+          color: #111;
+        }
+
+        .product-sub,
+        .subtitle {
+          color: #555;
+        }
+
+        .price-original {
+          color: #777;
+        }
+
+        .price-promo {
+          color: #e30613;
+        }
+
+        .economia {
+          color: #1d7f32;
+        }
+
+        .benefits-list li {
+          color: #222;
+        }
+
+        .benefits-list span {
+          color: #e8a500;
+        }
+
+        .actions,
+        .no-print {
+          display: none !important;
+        }
+
+        .footnote {
+          margin-top: 6mm;
+          text-align: left;
+          color: #444;
+        }
+      }
+
+      @media (max-width: 720px) {
+        .top-bar {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+
+        .highlight {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+
+        .highlight-left {
+          max-width: 100%;
+        }
+
+        .price-box {
+          text-align: left;
+        }
+
+        .grid {
+          grid-template-columns: minmax(0, 1fr);
+        }
+
+        body {
+          padding: 26px 10px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <div class="top-bar">
+        <div class="brand">
+          <div class="logo">
+            <img
+              src="Logo-Muniz-Auto-Center-Arredondada-1.png"
+              alt="Logo Muniz Auto Center"
+            />
+          </div>
+          <div class="brand-text">
+            <h1>Muniz Auto Center</h1>
+            <span>resumo profissional de orçamento</span>
+          </div>
+        </div>
+        <div class="tag">
+          Orçamento especial
+          <span>até 10x sem juros</span>
+        </div>
+      </div>
+
+      <section class="card" id="cardResumo">
+        <div class="card-header">
+          <h2>Resumo do orçamento</h2>
+          <span>apresente este quadro ao seu cliente</span>
+        </div>
+
+        <div class="highlight">
+          <div class="highlight-left">
+            <p class="subtitle">pacote selecionado</p>
+            <div class="product-title" id="resPneuTitulo">
+              Orçamento de pneus e serviços
+            </div>
+            <div class="product-sub" id="resPneuSub">
+              Preencha o orçamento na calculadora para carregar os dados aqui.
+            </div>
+          </div>
+          <div class="price-box">
+            <div class="price-label">De:</div>
+            <div class="price-original" id="resValorOriginal">R$ 0,00</div>
+            <div class="price-label">Por apenas:</div>
+            <div class="price-promo" id="resValorPromo">R$ 0,00</div>
+            <div class="economia" id="resEconomia">Economia de R$ 0,00</div>
+          </div>
+        </div>
+
+        <div class="grid">
+          <div class="box">
+            <div class="box-title">Tabela de valores do pacote</div>
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Descrição</th>
+                  <th>Qtd.</th>
+                  <th>Vlr. tabela</th>
+                  <th>Vlr. promo</th>
+                  <th>Subtotal</th>
+                </tr>
+              </thead>
+              <tbody id="tabelaCorpo">
+                <tr>
+                  <td colspan="5" style="text-align:center; color:#777; font-size:12px;">
+                    Gere um orçamento para listar automaticamente os itens aqui.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="box no-print">
+            <div class="box-title">Condições comerciais</div>
+            <p class="parcel-info" id="resParcelas">
+              Pagamento à vista ou em até 10x sem juros no cartão de crédito.
+            </p>
+            <p class="resume-text" id="resTextoDetalhado">
+              Gere um orçamento na página anterior para visualizar aqui o resumo
+              detalhado com todos os serviços, vantagens e valores.
+            </p>
+          </div>
+        </div>
+
+        <div class="box benefits-box">
+          <div class="box-title">Benefícios do pacote</div>
+          <ul class="benefits-list">
+            <li>
+              <span>●</span> Pneus selecionados para maior segurança e
+              desempenho.
+            </li>
+            <li>
+              <span>●</span> Serviços de montagem, alinhamento e balanceamento
+              incluídos conforme pacote escolhido.
+            </li>
+            <li>
+              <span>●</span> Condição especial para pagamento à vista ou em até
+              10x sem juros.
+            </li>
+            <li>
+              <span>●</span> Atendimento especializado Muniz Auto Center, com
+              foco em transparência e custo-benefício.
+            </li>
+          </ul>
+        </div>
+
+        <div class="modelo-box no-print">
+          <div class="modelo-header">
+            <div class="modelo-title">Modelo de mensagem para copiar</div>
+            <button
+              type="button"
+              class="btn btn-secondary"
+              id="btnCopiarModelo"
+              style="padding: 6px 12px; font-size: 11px;"
+            >
+              copiar modelo
+            </button>
+          </div>
+          <textarea
+            id="modeloTexto"
+            class="modelo-texto"
+            spellcheck="false"
+          ></textarea>
+        </div>
+
+        <div class="actions no-print">
+          <button
+            class="btn btn-secondary"
+            type="button"
+            onclick="window.history.back()"
+          >
+            ◀ voltar para calculadora
+          </button>
+          <a
+            href="javascript:window.print()"
+            class="btn btn-primary"
+            id="btnImprimir"
+          >
+            imprimir / salvar em pdf
+          </a>
+        </div>
+
+        <div class="footnote">
+          Desenvolvido por Alan Rigon - Todos direitos reservados.
+        </div>
+      </section>
+    </div>
+
+    <script>
+      function formatCurrency(v) {
+        return v.toLocaleString("pt-BR", {
+          style: "currency",
+          currency: "BRL",
+          minimumFractionDigits: 2,
+        });
+      }
+
+      (function carregarResumo() {
+        let dados = null;
+        try {
+          dados = JSON.parse(localStorage.getItem("muniz_orcamento_atual"));
+        } catch (e) {
+          console.error("Erro ao ler orçamento:", e);
+        }
+
+        if (!dados) {
+          document.getElementById("resTextoDetalhado").textContent =
+            "Nenhum orçamento foi localizado. Volte para a calculadora, preencha os dados e gere um novo orçamento.";
+          return;
+        }
+
+        const {
+          pneuDescricao,
+          pneuQuantidade,
+          pneuNormal,
+          pneuPromo,
+          totalNormal,
+          totalPromo,
+          numeroParcelas,
+          valorParcela,
+          resumoHtml,
+          tabelaItens = [],
+        } = dados;
+
+        const titulo = document.getElementById("resPneuTitulo");
+        const sub = document.getElementById("resPneuSub");
+        const valorOriginal = document.getElementById("resValorOriginal");
+        const valorPromo = document.getElementById("resValorPromo");
+        const economia = document.getElementById("resEconomia");
+        const parcelas = document.getElementById("resParcelas");
+        const textoDetalhado = document.getElementById("resTextoDetalhado");
+        const tabelaCorpo = document.getElementById("tabelaCorpo");
+        const modeloTexto = document.getElementById("modeloTexto");
+        const btnCopiarModelo = document.getElementById("btnCopiarModelo");
+
+        if (pneuDescricao) {
+          titulo.textContent = pneuDescricao;
+        }
+
+        if (pneuQuantidade && pneuQuantidade > 0) {
+          const descQtd = `${pneuQuantidade} pneu(s) selecionado(s)`;
+          if (pneuNormal > 0 && pneuPromo > 0) {
+            sub.textContent = `${descQtd} | Tabela: ${formatCurrency(
+              pneuNormal
+            )} por pneu • Promoção: ${formatCurrency(
+              pneuPromo
+            )} por pneu.`;
+          } else {
+            sub.textContent = descQtd;
+          }
+
+        }
+
+        valorOriginal.textContent = formatCurrency(totalNormal || 0);
+        valorPromo.textContent = formatCurrency(totalPromo || 0);
+        const diff = Math.max((totalNormal || 0) - (totalPromo || 0), 0);
+        economia.textContent = `Economia de ${formatCurrency(diff)} no pacote.`;
+
+        // Tabela de valores
+        if (Array.isArray(tabelaItens) && tabelaItens.length) {
+          tabelaCorpo.innerHTML = "";
+          tabelaItens.forEach((item) => {
+            const tr = document.createElement("tr");
+            tr.innerHTML = `
+              <td>${item.descricao || "-"}</td>
+              <td>${item.quantidade || "-"}</td>
+              <td class="valor">${item.valorTabelaTexto || "-"}</td>
+              <td class="valor">${item.valorPromoTexto || "-"}</td>
+              <td class="valor">${item.subtotalTexto || "-"}</td>
+            `;
+            tabelaCorpo.appendChild(tr);
+          });
+        }
+
+        // Modelo de texto para copiar
+        let linhasModelo = [];
+        if (pneuDescricao && pneuPromo > 0) {
+          linhasModelo.push(
+            `${pneuDescricao} ${formatCurrency(pneuPromo)}`
+          );
+        }
+
+        const montagemTipo = (dados.montagemTipo || "gratuito").toLowerCase();
+        const montagemValor = dados.montagemValor || 0;
+        const alinhamentoTipo = (dados.alinhamentoTipo || "gratuito").toLowerCase();
+        const alinhamentoValor = dados.alinhamentoValor || 0;
+        const balanceamentoTipo = (dados.balanceamentoTipo || "gratuito").toLowerCase();
+        const balanceamentoValor = dados.balanceamentoValor || 0;
+
+        if (montagemTipo === "gratuito" && alinhamentoTipo === "gratuito") {
+          linhasModelo.push("MONTAGEM E ALINHAMENTO GRATUITO");
+        } else {
+          if (montagemTipo === "gratuito") {
+            linhasModelo.push("MONTAGEM GRATUITA");
+          } else if (montagemTipo === "pago" && montagemValor > 0) {
+            linhasModelo.push(
+              `MONTAGEM ${formatCurrency(montagemValor)} POR RODA`
+            );
+          }
+
+          if (alinhamentoTipo === "gratuito") {
+            linhasModelo.push("ALINHAMENTO GRATUITO");
+          } else if (alinhamentoTipo === "pago" && alinhamentoValor > 0) {
+            linhasModelo.push(
+              `ALINHAMENTO ${formatCurrency(alinhamentoValor)}`
+            );
+          }
+        }
+
+        if (balanceamentoTipo === "gratuito") {
+          linhasModelo.push("BALANCEAMENTO GRATUITO");
+        } else if (balanceamentoTipo === "pago" && balanceamentoValor > 0) {
+          linhasModelo.push(
+            `BALANCEAMENTO ${formatCurrency(balanceamentoValor)} POR RODA`
+          );
+        }
+
+        modeloTexto.value = linhasModelo.join("\n");
+
+        if (btnCopiarModelo) {
+          btnCopiarModelo.addEventListener("click", () => {
+            const texto = modeloTexto.value.trim();
+            if (!texto) return;
+
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard
+                .writeText(texto)
+                .then(() => {
+                  alert("Modelo copiado para a área de transferência.");
+                })
+                .catch(() => {
+                  // fallback simples
+                  modeloTexto.select();
+                  document.execCommand("copy");
+                  alert("Modelo copiado para a área de transferência.");
+                });
+            } else {
+              modeloTexto.select();
+              document.execCommand("copy");
+              alert("Modelo copiado para a área de transferência.");
+            }
+          });
+        }
+
+        if (numeroParcelas && valorParcela) {
+          parcelas.innerHTML = `Pagamento promocional de <strong>${formatCurrency(
+            totalPromo || 0
+          )}</strong>, podendo ser parcelado em <strong>${numeroParcelas}x de ${formatCurrency(
+            valorParcela
+          )} sem juros</strong> no cartão de crédito.`;
+        }
+
+        if (resumoHtml) {
+          textoDetalhado.innerHTML = resumoHtml;
+        }
+      })();
+
+      // Proteção simples do código fonte (dificulta, mas não impede cópia)
+      (function protegerInteracaoBasica() {
+        document.addEventListener("contextmenu", function (e) {
+          e.preventDefault();
+        });
+
+        document.addEventListener("keydown", function (e) {
+          const key = e.key.toLowerCase();
+          if (
+            e.key === "F12" ||
+            (e.ctrlKey && e.shiftKey && (key === "i" || key === "j" || key === "c")) ||
+            (e.ctrlKey && (key === "u" || key === "s"))
+          ) {
+            e.preventDefault();
+            e.stopPropagation();
+          }
+        });
+      })();
+    </script>
+  </body>
+  </html>
+
+
